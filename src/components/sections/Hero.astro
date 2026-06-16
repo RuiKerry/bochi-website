@@ -4,39 +4,34 @@ interface Props {
   subtitle: string;
   ctaPrimary: string;
   ctaSecondary: string;
+  locationBadge: string;
   tags: string[];
 }
 
-const { title, subtitle, ctaPrimary, ctaSecondary, tags } = Astro.props;
+const { title, subtitle, ctaPrimary, ctaSecondary, locationBadge, tags } = Astro.props;
 ---
 
 <section class="relative min-h-[90vh] flex items-center overflow-hidden bg-brand-graphite">
-  <!-- Background pattern (placeholder for showroom image) -->
   <div class="absolute inset-0 opacity-20">
     <div class="absolute inset-0 bg-gradient-to-br from-brand-charcoal via-brand-graphite to-brand-black"></div>
     <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,0.02) 35px, rgba(255,255,255,0.02) 70px);"></div>
   </div>
 
-  <!-- Content -->
   <div class="relative max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
     <div class="max-w-4xl">
-      <!-- Location badge -->
       <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 bg-brand-white/10 backdrop-blur-sm border border-brand-white/20 rounded-full">
         <span class="w-2 h-2 bg-brand-deepgreen rounded-full animate-pulse"></span>
-        <span class="text-sm text-brand-mint font-medium">Jiaxing, China • 嘉兴毛衫产业集群</span>
+        <span class="text-sm text-brand-mint font-medium">{locationBadge}</span>
       </div>
 
-      <!-- Main headline -->
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-brand-white leading-tight">
         {title}
       </h1>
 
-      <!-- Subtitle -->
       <p class="mt-8 text-lg sm:text-xl text-brand-mint/90 leading-relaxed max-w-3xl">
         {subtitle}
       </p>
 
-      <!-- CTA buttons -->
       <div class="mt-12 flex flex-wrap gap-4">
         <a
           href="#contact"
@@ -56,7 +51,6 @@ const { title, subtitle, ctaPrimary, ctaSecondary, tags } = Astro.props;
         </a>
       </div>
 
-      <!-- Tags strip -->
       <div class="mt-16 flex flex-wrap gap-3">
         {tags.map((tag) => (
           <span class="px-4 py-2 text-xs font-medium bg-brand-white/5 backdrop-blur-sm border border-brand-white/10 rounded-md text-brand-mint/80">
@@ -67,7 +61,6 @@ const { title, subtitle, ctaPrimary, ctaSecondary, tags } = Astro.props;
     </div>
   </div>
 
-  <!-- Decorative element (placeholder for yarn/knit texture) -->
   <div class="absolute right-0 top-1/2 -translate-y-1/2 w-1/3 h-[600px] opacity-10 pointer-events-none">
     <div class="w-full h-full" style="background: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(255,255,255,0.3) 8px, rgba(255,255,255,0.3) 10px);"></div>
   </div>

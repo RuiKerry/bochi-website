@@ -15,6 +15,10 @@
   --font-display: 'Inter', sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   @apply font-sans text-brand-graphite bg-brand-white;
 }

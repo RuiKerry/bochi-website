@@ -9,14 +9,19 @@ import '../styles/global.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content="0;url=/en" />
     <title>BOCHI 帛驰 | Redirecting...</title>
+    <link rel="canonical" href="/en" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       (function() {
         var lang = navigator.language || navigator.languages?.[0] || 'en';
         var target = lang.startsWith('zh') ? '/zh' : '/en';
         window.location.replace(target);
-      })();
+      })().catch(function() {
+        window.location.replace('/en');
+      });
     </script>
     <style>
       body {

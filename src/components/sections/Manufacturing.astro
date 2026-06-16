@@ -5,12 +5,13 @@ interface Step {
 }
 
 interface Props {
+  eyebrow: string;
   sectionTitle: string;
   sectionSubtitle: string;
   steps: Step[];
 }
 
-const { sectionTitle, sectionSubtitle, steps } = Astro.props;
+const { eyebrow, sectionTitle, sectionSubtitle, steps } = Astro.props;
 
 const stepIcons = [
   `<path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path>`,
@@ -25,9 +26,8 @@ const stepIcons = [
 
 <section id="capabilities" class="py-24 lg:py-32 bg-brand-white">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <!-- Section header -->
     <div class="text-center mb-16">
-      <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">From Yarn to Shipped Goods</p>
+      <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">{eyebrow}</p>
       <h2 class="text-3xl sm:text-4xl font-display font-bold text-brand-graphite">
         {sectionTitle}
       </h2>
@@ -36,14 +36,12 @@ const stepIcons = [
       </p>
     </div>
 
-    <!-- Steps grid -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {steps.map((step, i) => (
         <div class="relative p-6 border border-brand-mint/50 rounded-xl hover:border-brand-deepgreen/30 transition-colors group">
-          {/* Step number */}
           <div class="flex items-center justify-between mb-5">
             <span class="text-xs font-mono text-brand-silver">
-              0{i + 1}
+              {String(i + 1).padStart(2, '0')}
             </span>
             <div class="w-8 h-8 flex items-center justify-center bg-brand-mint/50 rounded-md group-hover:bg-brand-deepgreen/10 transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-graphite" set:html={stepIcons[i] || stepIcons[0]} />

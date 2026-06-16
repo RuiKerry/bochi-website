@@ -1,11 +1,13 @@
 ---
 interface Props {
+  eyebrow: string;
   sectionTitle: string;
   sectionSubtitle: string;
   galleryLabels: string[];
+  placeholderNote: string;
 }
 
-const { sectionTitle, sectionSubtitle, galleryLabels } = Astro.props;
+const { eyebrow, sectionTitle, sectionSubtitle, galleryLabels, placeholderNote } = Astro.props;
 
 const placeholders = [
   'bg-brand-graphite',
@@ -22,9 +24,8 @@ const placeholders = [
 
 <section id="facility" class="py-24 lg:py-32 bg-brand-white">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <!-- Section header -->
     <div class="max-w-2xl mb-16">
-      <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">Our Campus</p>
+      <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">{eyebrow}</p>
       <h2 class="text-3xl sm:text-4xl font-display font-bold text-brand-graphite">
         {sectionTitle}
       </h2>
@@ -33,11 +34,9 @@ const placeholders = [
       </p>
     </div>
 
-    <!-- Gallery grid -->
     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
       {galleryLabels.map((label, i) => (
-        <div class={`group relative aspect-[4/3] ${placeholders[i]} rounded-xl overflow-hidden cursor-pointer`}>
-          {/* Placeholder image area */}
+        <div class={`group relative aspect-[4/3] ${placeholders[i] || placeholders[0]} rounded-xl overflow-hidden cursor-pointer`}>
           <div class="absolute inset-0 flex items-center justify-center">
             <div class="text-center px-4">
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2 text-brand-white/40">
@@ -51,14 +50,12 @@ const placeholders = [
             </div>
           </div>
 
-          {/* Hover overlay */}
           <div class="absolute inset-0 bg-brand-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
             <span class="text-sm text-brand-white font-medium">
               {label}
             </span>
           </div>
 
-          {/* Grid number */}
           <div class="absolute top-3 left-3 w-6 h-6 flex items-center justify-center bg-brand-white/10 backdrop-blur-sm rounded-full text-xs text-brand-white/60">
             {i + 1}
           </div>
@@ -67,7 +64,7 @@ const placeholders = [
     </div>
 
     <p class="mt-8 text-xs text-brand-silver text-center">
-      *[ Placeholder images — will be replaced with actual facility photos ]*
+      *{placeholderNote}*
     </p>
   </div>
 </section>

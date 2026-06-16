@@ -1,20 +1,28 @@
 ---
+import type { Locale } from '@/i18n';
+
 interface Props {
   tagline: string;
   location: string;
   email: string;
   copyright: string;
-  locale: 'en' | 'zh';
+  subtitle: string;
+  locale: Locale;
+  navLabels: {
+    capabilities: string;
+    products: string;
+    facility: string;
+    contact: string;
+  };
 }
 
-const { tagline, location, email, copyright, locale } = Astro.props;
+const { tagline, location, email, subtitle, locale, navLabels } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="border-t border-brand-mint bg-brand-white">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
     <div class="grid md:grid-cols-3 gap-8 items-start">
-      <!-- Brand -->
       <div>
         <a href={`/${locale}`} class="flex items-baseline gap-2">
           <span class="text-xl font-bold tracking-tight text-brand-graphite">BOCHI</span>
@@ -25,7 +33,6 @@ const currentYear = new Date().getFullYear();
         </p>
       </div>
 
-      <!-- Info -->
       <div class="space-y-2 text-sm text-brand-smoke">
         <div class="flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -43,30 +50,28 @@ const currentYear = new Date().getFullYear();
         </div>
       </div>
 
-      <!-- Quick links -->
       <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <a href="#capabilities" class="text-brand-smoke hover:text-brand-graphite transition-colors">
-          {locale === 'en' ? 'Capabilities' : '生产能力'}
+          {navLabels.capabilities}
         </a>
         <a href="#products" class="text-brand-smoke hover:text-brand-graphite transition-colors">
-          {locale === 'en' ? 'Products' : '产品品类'}
+          {navLabels.products}
         </a>
         <a href="#facility" class="text-brand-smoke hover:text-brand-graphite transition-colors">
-          {locale === 'en' ? 'Facility' : '工厂设施'}
+          {navLabels.facility}
         </a>
         <a href="#contact" class="text-brand-smoke hover:text-brand-graphite transition-colors">
-          {locale === 'en' ? 'Contact' : '联系询盘'}
+          {navLabels.contact}
         </a>
       </div>
     </div>
 
-    <!-- Bottom bar -->
     <div class="mt-10 pt-6 border-t border-brand-mint flex flex-wrap items-center justify-between gap-4">
       <p class="text-xs text-brand-silver">
-        © {currentYear} {copyright.replace(/© \d{4} /, '')}
+        © {currentYear} BOCHI 帛驰
       </p>
       <p class="text-xs text-brand-silver">
-        {locale === 'en' ? 'Premium Knitwear Manufacturer' : '中高端针织制造商'}
+        {subtitle}
       </p>
     </div>
   </div>

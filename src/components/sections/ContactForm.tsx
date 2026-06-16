@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 
 interface FormLabels {
   company: string;
@@ -9,6 +9,10 @@ interface FormLabels {
   message: string;
   submit: string;
   submitSent: string;
+  sending: string;
+  errorMsg: string;
+  followUp: string;
+  sendAnother: string;
 }
 
 interface ContactFormProps {
@@ -19,7 +23,7 @@ interface ContactFormProps {
 export default function ContactForm({ form, endpoint }: ContactFormProps) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('sending');
 
@@ -56,14 +60,12 @@ export default function ContactForm({ form, endpoint }: ContactFormProps) {
             </svg>
           </div>
           <h3 className="text-xl font-display font-bold text-brand-white mb-2">{form.submitSent}</h3>
-          <p className="text-sm text-brand-mint/60">
-            We'll be in touch within 24 hours.
-          </p>
+          <p className="text-sm text-brand-mint/60">{form.followUp}</p>
           <button
             onClick={() => setStatus('idle')}
             className="mt-6 text-sm text-brand-deepgreen hover:text-brand-mint transition-colors underline underline-offset-4"
           >
-            Send another inquiry
+            {form.sendAnother}
           </button>
         </div>
       ) : (
@@ -71,38 +73,38 @@ export default function ContactForm({ form, endpoint }: ContactFormProps) {
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
               <label className={labelClass}>{form.company} *</label>
-              <input type="text" name="company" required className={inputClass} placeholder="Brand / Company" />
+              <input type="text" name="company" required className={inputClass} />
             </div>
             <div>
               <label className={labelClass}>{form.country} *</label>
-              <input type="text" name="country" required className={inputClass} placeholder="Country / Region" />
+              <input type="text" name="country" required className={inputClass} />
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
               <label className={labelClass}>{form.productType} *</label>
-              <input type="text" name="productType" required className={inputClass} placeholder="e.g. Wool sweaters" />
+              <input type="text" name="productType" required className={inputClass} />
             </div>
             <div>
               <label className={labelClass}>{form.quantity}</label>
-              <input type="text" name="quantity" className={inputClass} placeholder="e.g. 500 pcs" />
+              <input type="text" name="quantity" className={inputClass} />
             </div>
           </div>
 
           <div>
             <label className={labelClass}>{form.email} *</label>
-            <input type="email" name="email" required className={inputClass} placeholder="you@company.com" />
+            <input type="email" name="email" required className={inputClass} />
           </div>
 
           <div>
             <label className={labelClass}>{form.message} *</label>
-            <textarea name="message" required rows={4} className={inputClass} placeholder="Tell us about your project..." />
+            <textarea name="message" required rows={4} className={inputClass} />
           </div>
 
           {status === 'error' && (
             <div className="p-3 bg-brand-burgundy/20 border border-brand-burgundy/30 rounded-md text-sm text-brand-burgundy">
-              Something went wrong. Please try again.
+              {form.errorMsg}
             </div>
           )}
 
@@ -117,7 +119,7 @@ export default function ContactForm({ form, endpoint }: ContactFormProps) {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Sending...
+                {form.sending}
               </span>
             ) : (
               form.submit

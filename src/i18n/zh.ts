@@ -20,6 +20,7 @@ const zh: LocaleStrings = {
       '专注男装羊毛衫、针织毛衫及多品类服装的设计与生产，服务全球品牌、零售商和成长型服装品牌。',
     ctaPrimary: '发起生产询盘',
     ctaSecondary: '查看生产能力',
+    locationBadge: '中国·嘉兴 • 毛衫产业集群',
   },
 
   tags: [
@@ -31,6 +32,7 @@ const zh: LocaleStrings = {
   ],
 
   serve: {
+    eyebrow: '合作伙伴',
     sectionTitle: '服务对象',
     brandsTitle: '品牌及企业客户',
     brandsDescription:
@@ -41,6 +43,7 @@ const zh: LocaleStrings = {
       '优质纱线及面料选材',
       '品控稳定、交期可靠',
     ],
+    brandsCta: '发起生产询盘',
     consumersTitle: '消费者及品牌关注者',
     consumersDescription:
       '探索 BOCHI 帛驰自有针织男装系列——以嘉兴毛衫传统工艺为根基，精选优质材质，少量精品，品质优先。',
@@ -50,9 +53,11 @@ const zh: LocaleStrings = {
       '精选羊毛及混纺纱线',
       '小批量精品路线',
     ],
+    consumersCta: '系列即将上线…',
   },
 
   products: {
+    eyebrow: '产品展示',
     sectionTitle: '产品品类',
     sectionSubtitle:
       '男装针织是我们的核心优势，涵盖多种版型、纱线与工艺，适配现代男装多样化的穿搭需求。',
@@ -67,6 +72,7 @@ const zh: LocaleStrings = {
   },
 
   manufacturing: {
+    eyebrow: '从纱线到成品',
     sectionTitle: '制造能力',
     sectionSubtitle:
       '全流程管控：从纱线挑选到整烫包装，成衣完成度直达出货标准。',
@@ -82,6 +88,7 @@ const zh: LocaleStrings = {
   },
 
   facility: {
+    eyebrow: '工厂园区',
     sectionTitle: '工厂设施',
     sectionSubtitle:
       '位于嘉兴毛衫产业集群的现代化生产园区——设计展厅与生产车间一体化运营。',
@@ -96,9 +103,11 @@ const zh: LocaleStrings = {
       '包装出货区',
       '展厅 — 细节特写',
     ],
+    placeholderNote: '占位图片 — 将替换为实际工厂照片',
   },
 
   process: {
+    eyebrow: '协作流程',
     sectionTitle: '合作流程',
     sectionSubtitle:
       '从首次询盘到最终出货，流程清晰透明。支持免费打样。',
@@ -113,16 +122,31 @@ const zh: LocaleStrings = {
   },
 
   vision: {
+    eyebrow: 'To C',
     sectionTitle: '品牌愿景',
     description:
       '在 BOCHI，制造经验直接反哺产品设计。我们的自有男装品牌源自数十年毛衫工艺积淀，将工厂级品控与材质把控能力，直接呈现给终端消费者——这是我们的核心，不是附加项。',
     cta: '探索 BOCHI 男装系列',
+    ctaNote: '即将推出',
   },
 
   contact: {
+    eyebrow: '开始合作',
     sectionTitle: '联系询盘',
     sectionSubtitle:
       '告诉我们您的项目需求，支持免费打样后再出货大货。',
+    freeSampling: {
+      title: '免费打样',
+      description: '支持免费打样，确认后再出货大货。',
+    },
+    response: {
+      title: '24小时响应',
+      description: '所有询盘 24 小时内回复。',
+    },
+    shipping: {
+      title: '宁波/上海 FOB',
+      description: '支持宁波/上海 FOB 出口发货。',
+    },
     form: {
       company: '公司 / 品牌名称',
       country: '国家 / 地区',
@@ -132,6 +156,10 @@ const zh: LocaleStrings = {
       message: '项目详情',
       submit: '发送询盘',
       submitSent: '已发送',
+      sending: '发送中...',
+      errorMsg: '出错了，请重试。',
+      followUp: '我们将在 24 小时内与您取得联系。',
+      sendAnother: '发送更多询盘',
     },
   },
 
@@ -140,6 +168,7 @@ const zh: LocaleStrings = {
     location: '浙江省嘉兴市',
     email: 'inquiry@bochi-knitwear.com',
     copyright: '© 2026 BOCHI 帛驰. All Rights Reserved.',
+    subtitle: '中高端针织制造商',
   },
 };
 

@@ -5,19 +5,19 @@ interface Step {
 }
 
 interface Props {
+  eyebrow: string;
   sectionTitle: string;
   sectionSubtitle: string;
   steps: Step[];
 }
 
-const { sectionTitle, sectionSubtitle, steps } = Astro.props;
+const { eyebrow, sectionTitle, sectionSubtitle, steps } = Astro.props;
 ---
 
 <section id="process" class="py-24 lg:py-32 bg-brand-graphite text-brand-white">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <!-- Section header -->
     <div class="text-center mb-16">
-      <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">Collaboration</p>
+      <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">{eyebrow}</p>
       <h2 class="text-3xl sm:text-4xl font-display font-bold">
         {sectionTitle}
       </h2>
@@ -26,21 +26,17 @@ const { sectionTitle, sectionSubtitle, steps } = Astro.props;
       </p>
     </div>
 
-    <!-- Steps timeline -->
     <div class="max-w-3xl mx-auto">
       {steps.map((step, i) => (
         <div class="relative flex gap-6 pb-12 last:pb-0">
-          {/* Vertical line */}
           {i < steps.length - 1 && (
             <div class="absolute left-[19px] top-10 bottom-0 w-px bg-brand-white/10"></div>
           )}
 
-          {/* Step marker */}
           <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-brand-white/10 border border-brand-white/20 rounded-full text-sm font-mono font-medium text-brand-mint">
             {i + 1}
           </div>
 
-          {/* Content */}
           <div class="pt-1.5">
             <h3 class="text-lg font-display font-semibold text-brand-white mb-1">
               {step.title}

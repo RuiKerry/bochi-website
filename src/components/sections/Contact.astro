@@ -1,34 +1,41 @@
 ---
 import ContactForm from './ContactForm';
-
-interface FormLabels {
-  company: string;
-  country: string;
-  productType: string;
-  quantity: string;
-  email: string;
-  message: string;
-  submit: string;
-  submitSent: string;
-}
+import type { Locale } from '@/i18n';
 
 interface Props {
+  locale: Locale;
+  eyebrow: string;
   sectionTitle: string;
   sectionSubtitle: string;
-  form: FormLabels;
+  freeSampling: { title: string; description: string };
+  response: { title: string; description: string };
+  shipping: { title: string; description: string };
+  form: {
+    company: string;
+    country: string;
+    productType: string;
+    quantity: string;
+    email: string;
+    message: string;
+    submit: string;
+    submitSent: string;
+    sending: string;
+    errorMsg: string;
+    followUp: string;
+    sendAnother: string;
+  };
   formspreeEndpoint?: string;
 }
 
-const { sectionTitle, sectionSubtitle, form, formspreeEndpoint = 'https://formspree.io/f/your-endpoint-here' } = Astro.props;
+const { eyebrow, sectionTitle, sectionSubtitle, freeSampling, response, shipping, form, formspreeEndpoint = 'https://formspree.io/f/your-endpoint-here' } = Astro.props;
 ---
 
 <section id="contact" class="py-24 lg:py-32 bg-brand-graphite text-brand-white">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
-      <!-- Left: Info -->
       <div>
         <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">
-          {form.submitSent === 'Message Sent' ? 'Start a Project' : '开始合作'}
+          {eyebrow}
         </p>
         <h2 class="text-3xl sm:text-4xl font-display font-bold">
           {sectionTitle}
@@ -46,12 +53,8 @@ const { sectionTitle, sectionSubtitle, form, formspreeEndpoint = 'https://formsp
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-brand-white">Free Sampling</p>
-              <p class="text-sm text-brand-mint/60 mt-1">
-                {form.submitSent === 'Message Sent'
-                  ? 'Complimentary samples before bulk production commitment.'
-                  : '支持免费打样，确认后再出货大货。'}
-              </p>
+              <p class="text-sm font-medium text-brand-white">{freeSampling.title}</p>
+              <p class="text-sm text-brand-mint/60 mt-1">{freeSampling.description}</p>
             </div>
           </div>
 
@@ -63,12 +66,8 @@ const { sectionTitle, sectionSubtitle, form, formspreeEndpoint = 'https://formsp
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-brand-white">24h Response</p>
-              <p class="text-sm text-brand-mint/60 mt-1">
-                {form.submitSent === 'Message Sent'
-                  ? 'We respond to all inquiries within one business day.'
-                  : '所有询盘 24 小时内回复。'}
-              </p>
+              <p class="text-sm font-medium text-brand-white">{response.title}</p>
+              <p class="text-sm text-brand-mint/60 mt-1">{response.description}</p>
             </div>
           </div>
 
@@ -82,18 +81,13 @@ const { sectionTitle, sectionSubtitle, form, formspreeEndpoint = 'https://formsp
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-brand-white">FOB Ningbo / Shanghai</p>
-              <p class="text-sm text-brand-mint/60 mt-1">
-                {form.submitSent === 'Message Sent'
-                  ? 'Global shipping via major Chinese ports.'
-                  : '支持宁波/上海 FOB 出口发货。'}
-              </p>
+              <p class="text-sm font-medium text-brand-white">{shipping.title}</p>
+              <p class="text-sm text-brand-mint/60 mt-1">{shipping.description}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right: Form (React Island) -->
       <ContactForm
         form={form}
         endpoint={formspreeEndpoint}

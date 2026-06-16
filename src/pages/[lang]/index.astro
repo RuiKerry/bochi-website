@@ -25,12 +25,12 @@ const { lang } = Astro.params;
 const locale = (locales.includes(lang as Locale) ? lang : defaultLocale) as Locale;
 const t = useTranslations(locale);
 
-const title = t('siteTitle');
-const description = t('siteDescription');
+const title = t('siteTitle') as string;
+const description = t('siteDescription') as string;
 
 const navLabels = t('nav');
 const heroData = t('hero');
-const tags = t('tags');
+const tags = t('tags') as string[];
 const serveData = t('serve');
 const productsData = t('products');
 const manufacturingData = t('manufacturing');
@@ -50,53 +50,68 @@ const footerData = t('footer');
       subtitle={heroData.subtitle}
       ctaPrimary={heroData.ctaPrimary}
       ctaSecondary={heroData.ctaSecondary}
+      locationBadge={heroData.locationBadge}
       tags={tags}
     />
 
     <WhoWeServe data={serveData} />
 
     <ProductFocus
+      eyebrow={productsData.eyebrow}
       sectionTitle={productsData.sectionTitle}
       sectionSubtitle={productsData.sectionSubtitle}
       categories={productsData.categories}
     />
 
     <Manufacturing
+      eyebrow={manufacturingData.eyebrow}
       sectionTitle={manufacturingData.sectionTitle}
       sectionSubtitle={manufacturingData.sectionSubtitle}
       steps={manufacturingData.steps}
     />
 
     <Facility
+      eyebrow={facilityData.eyebrow}
       sectionTitle={facilityData.sectionTitle}
       sectionSubtitle={facilityData.sectionSubtitle}
       galleryLabels={facilityData.galleryLabels}
+      placeholderNote={facilityData.placeholderNote}
     />
 
     <Process
+      eyebrow={processData.eyebrow}
       sectionTitle={processData.sectionTitle}
       sectionSubtitle={processData.sectionSubtitle}
       steps={processData.steps}
     />
 
     <BrandVision
+      eyebrow={visionData.eyebrow}
       sectionTitle={visionData.sectionTitle}
       description={visionData.description}
       cta={visionData.cta}
+      ctaNote={visionData.ctaNote}
     />
 
     <Contact
+      locale={locale}
+      eyebrow={contactData.eyebrow}
       sectionTitle={contactData.sectionTitle}
       sectionSubtitle={contactData.sectionSubtitle}
+      freeSampling={contactData.freeSampling}
+      response={contactData.response}
+      shipping={contactData.shipping}
       form={contactData.form}
     />
   </main>
 
   <Footer
+    navLabels={navLabels}
     tagline={footerData.tagline}
     location={footerData.location}
     email={footerData.email}
     copyright={footerData.copyright}
+    subtitle={footerData.subtitle}
     locale={locale}
   />
 </Base>

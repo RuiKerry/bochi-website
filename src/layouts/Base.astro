@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
+import { type Locale, getLocalizedPath, getAlternateLocale } from '@/i18n';
 
 interface Props {
   title?: string;
   description?: string;
-  lang: 'en' | 'zh';
+  lang: Locale;
 }
 
 const {
@@ -12,6 +13,11 @@ const {
   description = 'Specialized in mid-to-high-end men\'s wool sweaters, knitwear, and diversified apparel production for global brands, retailers, and emerging labels.',
   lang = 'en'
 } = Astro.props;
+
+const alternate = getAlternateLocale(lang);
+const siteUrl = import.meta.env.SITE_URL || 'https://www.bochi-knitwear.com';
+const canonicalUrl = `${siteUrl}${getLocalizedPath(lang)}`;
+const alternateUrl = `${siteUrl}${getLocalizedPath(alternate)}`;
 ---
 
 <html lang={lang}>
@@ -23,11 +29,20 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
 
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="alternate" hreflang={lang} href={canonicalUrl} />
+    <link rel="alternate" hreflang={alternate} href={alternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/en`} />
+
     {/* Open Graph */}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_CN'} />
+    <meta property="og:alternate_locale" content={alternate === 'en' ? 'en_US' : 'zh_CN'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="BOCHI 帛驰" />
 
     {/* Favicon */}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -35,7 +50,7 @@ const {
 
     {/* Preconnect for Google Fonts */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     {/* Google Fonts: Inter + Noto Sans SC */}
     <link

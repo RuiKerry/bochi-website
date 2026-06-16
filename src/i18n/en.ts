@@ -20,6 +20,7 @@ const en: LocaleStrings = {
       'Mid-to-high-end men\'s wool sweaters, knitwear, and diversified apparel — developed and manufactured for global brands, retailers, and emerging labels.',
     ctaPrimary: 'Start a Production Inquiry',
     ctaSecondary: 'View Capabilities',
+    locationBadge: 'Jiaxing, China • Knitwear Cluster',
   },
 
   tags: [
@@ -31,6 +32,7 @@ const en: LocaleStrings = {
   ],
 
   serve: {
+    eyebrow: 'Who We Work With',
     sectionTitle: 'Who We Serve',
     brandsTitle: 'For Brands & Businesses',
     brandsDescription:
@@ -41,6 +43,7 @@ const en: LocaleStrings = {
       'Premium yarn & textile sourcing',
       'Consistent quality control & on-time delivery',
     ],
+    brandsCta: 'Start a production inquiry',
     consumersTitle: 'For Consumers & Brand Followers',
     consumersDescription:
       'Discover BOCHI\'s own curated knitwear — refined menswear designed in-house, rooted in the craftsmanship of Jiaxing\'s knitting heritage.',
@@ -50,9 +53,11 @@ const en: LocaleStrings = {
       'Handpicked wool & blended yarns',
       'Small-batch, quality-over-quantity approach',
     ],
+    consumersCta: 'Collection coming soon…',
   },
 
   products: {
+    eyebrow: 'Our Products',
     sectionTitle: 'Product Focus',
     sectionSubtitle:
       'Men\'s knitwear is our core strength — refined across silhouettes, yarns, and finishing to suit every modern wardrobe.',
@@ -67,6 +72,7 @@ const en: LocaleStrings = {
   },
 
   manufacturing: {
+    eyebrow: 'From Yarn to Shipped Goods',
     sectionTitle: 'Manufacturing Capability',
     sectionSubtitle:
       'End-to-end control of the production process — from yarn selection to finished, pressed, and packaged goods ready for shipment.',
@@ -82,6 +88,7 @@ const en: LocaleStrings = {
   },
 
   facility: {
+    eyebrow: 'Our Campus',
     sectionTitle: 'Inside Our Facility',
     sectionSubtitle:
       'A modern production campus in Jiaxing\'s knitwear cluster — combining design showrooms with an active manufacturing floor.',
@@ -96,9 +103,11 @@ const en: LocaleStrings = {
       'Packaging Area',
       'Showroom — Detail & Finish Close-up',
     ],
+    placeholderNote: 'Placeholder images — will be replaced with actual facility photos',
   },
 
   process: {
+    eyebrow: 'Collaboration',
     sectionTitle: 'How We Work',
     sectionSubtitle:
       'A clear, transparent process from first inquiry to final shipment.',
@@ -113,16 +122,31 @@ const en: LocaleStrings = {
   },
 
   vision: {
+    eyebrow: 'To C',
     sectionTitle: 'Brand Vision',
     description:
       'At BOCHI, manufacturing expertise feeds directly into design. Our own menswear label draws on decades of knitwear craft, bringing factory-grade quality control and material knowledge straight to the end consumer — not as an afterthought, but as a core part of who we are.',
     cta: 'Explore the BOCHI Collection',
+    ctaNote: 'Coming Soon',
   },
 
   contact: {
+    eyebrow: 'Start a Project',
     sectionTitle: 'Get in Touch',
     sectionSubtitle:
       'Tell us about your project. We offer free sampling before bulk production.',
+    freeSampling: {
+      title: 'Free Sampling',
+      description: 'Complimentary samples before bulk production commitment.',
+    },
+    response: {
+      title: '24h Response',
+      description: 'We respond to all inquiries within one business day.',
+    },
+    shipping: {
+      title: 'FOB Ningbo / Shanghai',
+      description: 'Global shipping via major Chinese ports.',
+    },
     form: {
       company: 'Company / Brand Name',
       country: 'Country / Region',
@@ -132,6 +156,10 @@ const en: LocaleStrings = {
       message: 'Project Details',
       submit: 'Send Inquiry',
       submitSent: 'Message Sent',
+      sending: 'Sending...',
+      errorMsg: 'Something went wrong. Please try again.',
+      followUp: 'We\'ll be in touch within 24 hours.',
+      sendAnother: 'Send another inquiry',
     },
   },
 
@@ -140,6 +168,7 @@ const en: LocaleStrings = {
     location: 'Jiaxing, Zhejiang, China',
     email: 'inquiry@bochi-knitwear.com',
     copyright: '© 2026 BOCHI 帛驰. All Rights Reserved.',
+    subtitle: 'Premium Knitwear Manufacturer',
   },
 };
 
