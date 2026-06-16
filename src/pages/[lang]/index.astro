@@ -1,0 +1,102 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Hero from '@/components/sections/Hero.astro';
+import WhoWeServe from '@/components/sections/WhoWeServe.astro';
+import ProductFocus from '@/components/sections/ProductFocus.astro';
+import Manufacturing from '@/components/sections/Manufacturing.astro';
+import Facility from '@/components/sections/Facility.astro';
+import Process from '@/components/sections/Process.astro';
+import BrandVision from '@/components/sections/BrandVision.astro';
+import Contact from '@/components/sections/Contact.astro';
+
+import { locales, defaultLocale, useTranslations } from '@/i18n';
+import type { Locale } from '@/i18n';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+  }));
+};
+
+const { lang } = Astro.params;
+const locale = (locales.includes(lang as Locale) ? lang : defaultLocale) as Locale;
+const t = useTranslations(locale);
+
+const title = t('siteTitle');
+const description = t('siteDescription');
+
+const navLabels = t('nav');
+const heroData = t('hero');
+const tags = t('tags');
+const serveData = t('serve');
+const productsData = t('products');
+const manufacturingData = t('manufacturing');
+const facilityData = t('facility');
+const processData = t('process');
+const visionData = t('vision');
+const contactData = t('contact');
+const footerData = t('footer');
+---
+
+<Base lang={locale} title={title} description={description}>
+  <Header locale={locale} navLabels={navLabels} />
+
+  <main>
+    <Hero
+      title={heroData.title}
+      subtitle={heroData.subtitle}
+      ctaPrimary={heroData.ctaPrimary}
+      ctaSecondary={heroData.ctaSecondary}
+      tags={tags}
+    />
+
+    <WhoWeServe data={serveData} />
+
+    <ProductFocus
+      sectionTitle={productsData.sectionTitle}
+      sectionSubtitle={productsData.sectionSubtitle}
+      categories={productsData.categories}
+    />
+
+    <Manufacturing
+      sectionTitle={manufacturingData.sectionTitle}
+      sectionSubtitle={manufacturingData.sectionSubtitle}
+      steps={manufacturingData.steps}
+    />
+
+    <Facility
+      sectionTitle={facilityData.sectionTitle}
+      sectionSubtitle={facilityData.sectionSubtitle}
+      galleryLabels={facilityData.galleryLabels}
+    />
+
+    <Process
+      sectionTitle={processData.sectionTitle}
+      sectionSubtitle={processData.sectionSubtitle}
+      steps={processData.steps}
+    />
+
+    <BrandVision
+      sectionTitle={visionData.sectionTitle}
+      description={visionData.description}
+      cta={visionData.cta}
+    />
+
+    <Contact
+      sectionTitle={contactData.sectionTitle}
+      sectionSubtitle={contactData.sectionSubtitle}
+      form={contactData.form}
+    />
+  </main>
+
+  <Footer
+    tagline={footerData.tagline}
+    location={footerData.location}
+    email={footerData.email}
+    copyright={footerData.copyright}
+    locale={locale}
+  />
+</Base>

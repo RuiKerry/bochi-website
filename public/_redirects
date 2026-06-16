@@ -1,0 +1,3 @@
+# Cloudflare Pages fallback redirect for root path
+# Client-side JS in index.html is the primary redirect; this is the fallback
+/    /en    302

@@ -1,0 +1,113 @@
+---
+import type { Locale } from '@/i18n';
+import { getLocalizedPath, getAlternateLocale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  navLabels: {
+    capabilities: string;
+    products: string;
+    facility: string;
+    process: string;
+    contact: string;
+    langSwitch: string;
+  };
+}
+
+const { locale, navLabels } = Astro.props;
+const alternate = getAlternateLocale(locale);
+const alternateLabel = navLabels.langSwitch;
+const alternatePath = getLocalizedPath(alternate);
+---
+
+<header class="sticky top-0 z-50 bg-brand-white/95 backdrop-blur-sm border-b border-brand-mint/50">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href={getLocalizedPath(locale)} class="flex items-baseline gap-2 group">
+        <span class="text-xl font-bold tracking-tight text-brand-graphite group-hover:text-brand-deepgreen transition-colors">
+          BOCHI
+        </span>
+        <span class="text-xs font-medium text-brand-smoke tracking-widest">
+          帛驰
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#capabilities" class="text-sm text-brand-smoke hover:text-brand-graphite transition-colors">
+          {navLabels.capabilities}
+        </a>
+        <a href="#products" class="text-sm text-brand-smoke hover:text-brand-graphite transition-colors">
+          {navLabels.products}
+        </a>
+        <a href="#facility" class="text-sm text-brand-smoke hover:text-brand-graphite transition-colors">
+          {navLabels.facility}
+        </a>
+        <a href="#process" class="text-sm text-brand-smoke hover:text-brand-graphite transition-colors">
+          {navLabels.process}
+        </a>
+        <a href={alternatePath} class="px-3 py-1.5 text-xs font-medium border border-brand-silver/30 rounded-md text-brand-smoke hover:border-brand-graphite hover:text-brand-graphite transition-colors">
+          {alternateLabel}
+        </a>
+        <a href="#contact" class="px-4 py-2 text-sm font-medium bg-brand-graphite text-brand-white rounded-md hover:bg-brand-charcoal transition-colors">
+          {navLabels.contact}
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden p-2 text-brand-smoke hover:text-brand-graphite"
+        aria-label="Toggle menu"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-6 space-y-3">
+      <a href="#capabilities" class="block py-2 text-sm text-brand-smoke hover:text-brand-graphite">
+        {navLabels.capabilities}
+      </a>
+      <a href="#products" class="block py-2 text-sm text-brand-smoke hover:text-brand-graphite">
+        {navLabels.products}
+      </a>
+      <a href="#facility" class="block py-2 text-sm text-brand-smoke hover:text-brand-graphite">
+        {navLabels.facility}
+      </a>
+      <a href="#process" class="block py-2 text-sm text-brand-smoke hover:text-brand-graphite">
+        {navLabels.process}
+      </a>
+      <div class="pt-3 border-t border-brand-mint space-y-2">
+        <a href={alternatePath} class="block py-2 text-sm text-brand-smoke hover:text-brand-graphite">
+          {alternateLabel}
+        </a>
+        <a href="#contact" class="block w-full text-center py-2.5 text-sm font-medium bg-brand-graphite text-brand-white rounded-md">
+          {navLabels.contact}
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+
+  // Close mobile menu when clicking nav links
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+    });
+  });
+</script>

@@ -1,0 +1,104 @@
+---
+import ContactForm from './ContactForm';
+
+interface FormLabels {
+  company: string;
+  country: string;
+  productType: string;
+  quantity: string;
+  email: string;
+  message: string;
+  submit: string;
+  submitSent: string;
+}
+
+interface Props {
+  sectionTitle: string;
+  sectionSubtitle: string;
+  form: FormLabels;
+  formspreeEndpoint?: string;
+}
+
+const { sectionTitle, sectionSubtitle, form, formspreeEndpoint = 'https://formspree.io/f/your-endpoint-here' } = Astro.props;
+---
+
+<section id="contact" class="py-24 lg:py-32 bg-brand-graphite text-brand-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <!-- Left: Info -->
+      <div>
+        <p class="text-sm font-medium tracking-widest uppercase text-brand-deepgreen mb-3">
+          {form.submitSent === 'Message Sent' ? 'Start a Project' : '开始合作'}
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold">
+          {sectionTitle}
+        </h2>
+        <p class="mt-4 text-brand-mint/80 leading-relaxed">
+          {sectionSubtitle}
+        </p>
+
+        <div class="mt-10 space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 flex items-center justify-center bg-brand-white/10 rounded-lg flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-deepgreen">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-brand-white">Free Sampling</p>
+              <p class="text-sm text-brand-mint/60 mt-1">
+                {form.submitSent === 'Message Sent'
+                  ? 'Complimentary samples before bulk production commitment.'
+                  : '支持免费打样，确认后再出货大货。'}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 flex items-center justify-center bg-brand-white/10 rounded-lg flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-deepgreen">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-brand-white">24h Response</p>
+              <p class="text-sm text-brand-mint/60 mt-1">
+                {form.submitSent === 'Message Sent'
+                  ? 'We respond to all inquiries within one business day.'
+                  : '所有询盘 24 小时内回复。'}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 flex items-center justify-center bg-brand-white/10 rounded-lg flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-deepgreen">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-brand-white">FOB Ningbo / Shanghai</p>
+              <p class="text-sm text-brand-mint/60 mt-1">
+                {form.submitSent === 'Message Sent'
+                  ? 'Global shipping via major Chinese ports.'
+                  : '支持宁波/上海 FOB 出口发货。'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form (React Island) -->
+      <ContactForm
+        form={form}
+        endpoint={formspreeEndpoint}
+        client:load
+      />
+    </div>
+  </div>
+</section>
